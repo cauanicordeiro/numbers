@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Numbers — sorteador de números da caucode_. Escolha a quantidade e o intervalo e sorteie na hora.">
+  <title>Numbers · sorteador de números — caucode_</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="topo">
+      <p class="logo">caucode<span class="logo-cursor" aria-hidden="true">_</span> <span aria-hidden="true">💛</span></p>
+      <h1>Numbers <span class="brilho" aria-hidden="true">✦</span></h1>
+      <p class="subtitulo">Sorteador de números</p>
+      <p class="explicacao">
+        Informe quantos números você quer e o intervalo (do mínimo ao máximo, com os dois
+        incluídos). Clique em <strong>Sortear</strong> e pronto: os números aparecem aqui embaixo.
+        Com “não repetir números” marcado, cada número sai uma única vez.
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario" class="somente-leitor-tela">Configurar o sorteio</h2>
+
+      <form id="form-sorteio" novalidate>
+        <div class="campos">
+          <div class="campo">
+            <label for="quantidade">Quantidade de números</label>
+            <input type="number" id="quantidade" name="quantidade" value="6" min="1" step="1" inputmode="numeric" autocomplete="off" aria-describedby="erro-quantidade">
+            <p class="erro" id="erro-quantidade" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="minimo">Número mínimo</label>
+            <input type="number" id="minimo" name="minimo" value="1" step="1" inputmode="numeric" autocomplete="off" aria-describedby="erro-minimo">
+            <p class="erro" id="erro-minimo" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="maximo">Número máximo</label>
+            <input type="number" id="maximo" name="maximo" value="60" step="1" inputmode="numeric" autocomplete="off" aria-describedby="erro-maximo">
+            <p class="erro" id="erro-maximo" hidden></p>
+          </div>
+        </div>
+
+        <div class="campo-checkbox">
+          <input type="checkbox" id="sem-repeticao" name="sem-repeticao" checked>
+          <label for="sem-repeticao">Não repetir números</label>
+        </div>
+
+        <div class="acoes">
+          <button type="submit" id="botao-sortear" class="botao botao-primario">Sortear</button>
+          <button type="button" id="botao-novamente" class="botao botao-secundario" hidden>Sortear novamente</button>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card resultado" id="secao-resultado" aria-labelledby="titulo-resultado" hidden>
+      <h2 id="titulo-resultado">Números sorteados</h2>
+      <ul class="chips" id="lista-resultado"></ul>
+    </section>
+
+    <footer class="rodape">
+      <p>feito por caucode<span class="logo-cursor" aria-hidden="true">_</span> · códigos, energético e vida real ☕</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
