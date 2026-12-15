@@ -1,3 +1,5 @@
+▶ Ver funcionando: https://cauanicordeiro.github.io/numbers/
+
 # Numbers — sorteador de números
 
 **caucode_** 💛 · projeto de estudo da trilha Rocketseat
